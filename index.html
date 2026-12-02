@@ -8,292 +8,323 @@
 <meta name="description" content="떼필라 - 15명이 함께하는 리포머 그룹 필라테스. 모니터와 강사가 함께하는 50분 리포머 수업, 레벨별 클래스, 1:1 개인 레슨과 분기별 체형평가.">
 <meta property="og:title" content="떼필라 | 다 같이, 한 번 더.">
 <meta property="og:description" content="15:1 리포머 그룹 필라테스. 1기 크루 사전 등록을 받고 있어요.">
+<meta property="og:image" content="assets/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;900&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Manrope:wght@500;700&display=swap">
 <style>
-/* VOICE occasion: a brand launch page for a group reformer studio
-   IDEA the studio floor itself: 15 reformers in rows, one monitor, moving together
-   PICTURE first screen is the class (AI video when ready, until then a drawn studio of 15 떼나 riding reformers in a wave)
-   COLOUR white ground, charcoal #1F1A17, 떼 orange #FF5F1F, peach #FFF0E6, ivory #F6F4F2
-   TYPE Noto Sans KR 900 display + Noto Sans KR 400/500 text
-   LAYOUT laptop: full-width rounded stage with headline in its lower-left, three claim cards under it; phone: stage, headline, cards stacked */
-:root{color-scheme:light;--bg:#FFFFFF;--ink:#1F1A17;--ink2:#4D4540;--mute:#6B625C;--line:#D6CFCA;--or:#FF5F1F;--or2:#FF7A3D;--ord:#C2410C;--peach:#FFF0E6;--ivory:#F6F4F2;--night:#2E2724}
+/* VOICE occasion: premium launch page for a boutique group reformer studio
+   IDEA the studio in the film: warm daylight, oak floor, one burnt-orange wall, sunset haze
+   PICTURE the brand film full-bleed as the first screen, stills from it carry every section
+   COLOUR warm white #FAF7F3, ink #2A211C, burnt orange #D2561C, oak #C8A27F, haze peach #F2D7C4
+   TYPE Noto Sans KR 300 for large headings, 400/500 text, Manrope for the TTEPILA wordmark and figures
+   LAYOUT laptop: film fills the screen, headline lower-left, three figures lower-right; phone: film 80% tall, headline over it, figures under */
+:root{color-scheme:light;--bg:#FAF7F3;--paper:#FFFFFF;--ink:#2A211C;--ink2:#5A4D45;--mute:#8A7B71;--line:#E6DDD4;--or:#D2561C;--ord:#A9470F;--oak:#C8A27F;--haze:#F2D7C4;--haze2:#EBC2A6;--night:#1E1714}
 *{box-sizing:border-box;min-width:0}
-html{scroll-behavior:smooth;scroll-padding-top:84px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
 h1,h2,h3,p{margin:0}
-a{color:var(--ord)}
-a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:3px solid var(--or);outline-offset:3px}
+img{display:block;max-width:100%}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
 input,select,button{font-family:inherit}
-.wrap{max-width:1240px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
-.h2{font-weight:900;font-size:clamp(34px,4.6vw,58px);line-height:1.15;letter-spacing:-.045em}
-.lead{font-size:17px;line-height:1.75;color:var(--ink2);max-width:460px}
-.pill{display:inline-flex;align-items:center;justify-content:center;text-decoration:none;font-weight:700;border-radius:999px;white-space:nowrap;transition:transform .15s,background .15s}
-.pill:hover{transform:translateY(-1px)}
+.wrap{max-width:1280px;margin:0 auto;padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}
+.h2{font-weight:300;font-size:clamp(32px,4.2vw,56px);line-height:1.22;letter-spacing:-.035em}
+.h2 b{font-weight:500}
+.lead{font-size:17px;line-height:1.85;color:var(--ink2);max-width:520px}
+.tag{font-family:Manrope,sans-serif;font-weight:700;font-size:13px;letter-spacing:.14em;color:var(--ord)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;text-decoration:none;font-weight:500;font-size:16px;border-radius:999px;padding:16px 30px;white-space:nowrap;transition:background .2s,color .2s,transform .2s;border:0;cursor:pointer}
+.btn:hover{transform:translateY(-1px)}
+.btn-or{background:var(--or);color:#fff}
+.btn-or:hover{background:var(--ord)}
+.btn-line{border:1px solid rgba(255,255,255,.7);color:#fff;padding:15px 28px}
+.btn-line:hover{background:rgba(255,255,255,.14)}
 /* header */
-body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:#fff;z-index:11}
-header{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:rgba(255,255,255,.78);backdrop-filter:blur(18px) saturate(1.4);-webkit-backdrop-filter:blur(18px) saturate(1.4)}
-nav{display:flex;align-items:center;justify-content:space-between;gap:12px 24px;padding-block:14px}
-.logo{display:flex;align-items:center;gap:10px;color:var(--ink);text-decoration:none}
-.mark{width:30px;height:30px;background:var(--or);border-radius:9px;display:flex;align-items:center;justify-content:center;gap:6px;flex:none}
-.mark i{width:4px;height:4px;background:var(--ink);border-radius:50%}
-.logo b{font-weight:900;font-size:24px;letter-spacing:-.05em}
-.menu{display:flex;gap:4px 28px;font-size:15px;font-weight:500}
-.menu a{color:var(--ink);text-decoration:none;padding:10px 0}
-.menu a:hover{color:var(--ord)}
-.cta{background:var(--ink);color:#fff;font-size:15px;padding:12px 22px}
-.cta:hover{background:var(--ord);color:#fff}
-.bar{height:3px;background:var(--or);transform-origin:left;transform:scaleX(0)}
-@keyframes grow{from{transform:scaleX(0)}to{transform:scaleX(1)}}
-@supports (animation-timeline:scroll()){.bar{animation:grow linear both;animation-timeline:scroll(root)}}
+header{position:fixed;inset:0 0 auto;z-index:20;padding-top:env(safe-area-inset-top,0px);transition:background .3s,color .3s,box-shadow .3s;color:#fff}
+header.solid{background:rgba(250,247,243,.88);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);color:var(--ink);box-shadow:0 1px 0 var(--line)}
+nav{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-block:18px}
+.logo{display:flex;align-items:center;gap:10px;text-decoration:none}
+.mark{width:28px;height:28px;background:var(--or);border-radius:8px;display:flex;align-items:center;justify-content:center;gap:5px;flex:none}
+.mark i{width:4px;height:4px;background:#fff;border-radius:50%}
+.logo b{font-weight:700;font-size:21px;letter-spacing:-.04em}
+.logo small{font-family:Manrope,sans-serif;font-weight:700;font-size:11px;letter-spacing:.22em;opacity:.7}
+.menu{display:flex;gap:30px;font-size:15px}
+.menu a{text-decoration:none;padding:8px 0;opacity:.88}
+.menu a:hover{opacity:1}
+.head-cta{font-size:14px;padding:11px 22px;border:1px solid currentColor;border-radius:999px;text-decoration:none;font-weight:500}
+header.solid .head-cta{background:var(--ink);color:#fff;border-color:var(--ink)}
 /* hero */
-#top{padding-block:16px 88px}
-.stage{position:relative;height:clamp(460px,66vh,680px);border-radius:40px;overflow:hidden;background:#1F1A17}
-.stage svg,.stage video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.shade{position:absolute;inset:0;background:linear-gradient(90deg,rgba(31,26,23,.94) 0,rgba(31,26,23,.82) 34%,rgba(31,26,23,0) 62%),linear-gradient(180deg,rgba(31,26,23,0) 40%,rgba(31,26,23,.85) 100%)}
-@media (max-width:600px){.shade{background:linear-gradient(180deg,rgba(31,26,23,0) 20%,rgba(31,26,23,.95) 72%)}}
-.copy{position:absolute;inset:auto 0 0;padding:clamp(24px,5vw,64px);display:flex;flex-wrap:wrap;gap:24px 48px;align-items:flex-end;justify-content:space-between}
-.where{font-size:16px;color:#FFB08A;margin-bottom:14px}
-h1{font-weight:900;font-size:clamp(52px,8.4vw,116px);line-height:1.02;letter-spacing:-.055em;color:#fff}
-.big{background:var(--or);color:var(--ink);font-size:17px;padding:18px 32px}
-.big:hover{background:var(--or2)}
-.claims{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:12px}
-.claim{border-radius:32px;padding:30px;display:flex;gap:18px;align-items:flex-start}
-.claim svg{flex:none}
-.claim strong{display:block;font-weight:900;font-size:23px;letter-spacing:-.03em;margin-bottom:6px}
-.claim span{font-size:16px;line-height:1.6}
-.c1{background:var(--or)}.c1 span{color:#2B1A10}
-.c2{background:var(--ink);color:#fff}.c2 span{color:var(--line)}
-.c3{background:var(--peach)}.c3 span{color:var(--ink2)}
-.face{animation:lift 2.8s cubic-bezier(.45,0,.2,1) infinite;transform-box:fill-box;transform-origin:center bottom}
-@keyframes lift{0%,55%,100%{transform:translateY(0)}25%{transform:translateY(-14%)}}
-/* why */
-#why{padding-block:24px 112px}
-.trio{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px;margin-top:40px}
-.t{border-radius:36px;padding:40px;display:flex;flex-direction:column;gap:14px;min-height:280px}
-.t strong{font-weight:900;font-size:56px;letter-spacing:-.05em;line-height:1}
-.t h3{font-size:21px}
-.t p{font-size:16px;line-height:1.75}
-.t1{background:var(--ink);color:#fff}.t1 strong{color:var(--or2)}.t1 p{color:var(--line)}
-.t2{background:var(--ivory)}.t2 strong{color:var(--ord)}.t2 p{color:var(--ink2)}
-.t3{background:var(--peach)}.t3 strong{color:var(--ord)}.t3 p{color:var(--ink2)}
+.hero{position:relative;height:min(100svh,940px);min-height:600px;background:#3A2C24 url(assets/poster.jpg) center/cover;color:#fff;overflow:hidden}
+.hero video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(30,23,20,.5) 0,rgba(30,23,20,0) 55%),linear-gradient(180deg,rgba(30,23,20,.45) 0,rgba(30,23,20,0) 22%,rgba(30,23,20,0) 45%,rgba(30,23,20,.72) 100%)}
+.hero .wrap{position:absolute;inset:auto 0 0;z-index:2;padding-bottom:clamp(36px,6vw,72px);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:end}
+.kicker{font-size:15px;opacity:.9;margin-bottom:18px}
+h1{font-weight:300;font-size:clamp(50px,7.6vw,112px);line-height:1.04;letter-spacing:-.045em}
+.hero .sub{margin-top:20px;font-size:18px;line-height:1.7;max-width:460px;opacity:.92}
+.hero .acts{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+.figs{display:flex;gap:36px;padding-bottom:6px}
+.figs div{display:flex;flex-direction:column;gap:2px;border-left:1px solid rgba(255,255,255,.45);padding-left:16px}
+.figs b{font-family:Manrope,sans-serif;font-weight:500;font-size:44px;line-height:1;letter-spacing:-.03em}
+.figs span{font-size:14px;opacity:.85;white-space:nowrap}
+/* concept */
+.sec{padding-block:clamp(80px,10vw,140px)}
+.top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px 64px;align-items:end;margin-bottom:56px}
+.three{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px}
+.ph{border-radius:20px;overflow:hidden;background:var(--haze)}
+.ph img{width:100%;height:100%;object-fit:cover}
+.three .ph{aspect-ratio:4/3}
+.three h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:22px}
+.three p{color:var(--ink2);margin-top:8px}
+/* together */
+.split{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:clamp(32px,6vw,96px);align-items:center}
+.split .ph{aspect-ratio:4/5}
+.rows{margin-top:40px;border-top:1px solid var(--line)}
+.r{display:grid;grid-template-columns:96px minmax(0,1fr);gap:20px;padding-block:24px;border-bottom:1px solid var(--line)}
+.r strong{font-weight:500;font-size:28px;letter-spacing:-.03em;color:var(--or);line-height:1.2}
+.r h3{font-weight:500;font-size:18px}
+.r p{color:var(--ink2);margin-top:4px;font-size:15.5px}
 /* class */
-#class{background:var(--ink);color:#fff;padding-block:112px}
-.row{display:flex;flex-wrap:wrap;gap:16px 48px;justify-content:space-between;align-items:flex-end}
-#class .lead,#careers .lead{color:var(--line)}
-.flow{margin-top:40px}
-.track{display:flex;height:14px;border-radius:999px;overflow:hidden;gap:3px}
+.class{background:var(--paper)}
+.film{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr);gap:16px;margin-top:56px}
+.film .a{aspect-ratio:21/9}
+.film .b .ph{height:100%}
+.film .b{display:grid;grid-template-rows:1fr 1fr;gap:16px}
+.track{display:flex;height:6px;border-radius:999px;overflow:hidden;gap:3px;margin-top:56px}
 .track i{display:block;height:100%}
-.steps{display:grid;grid-template-columns:7fr 13fr 15fr 7fr 6fr 2fr;gap:3px;margin-top:20px}
-.st{display:flex;flex-direction:column;gap:6px;padding-right:12px}
-.st em{font-style:normal;font-size:14px;color:#B3A9A2;white-space:nowrap}
-.st b{font-size:20px;white-space:nowrap}
-.st span{font-size:14px;line-height:1.6;color:var(--line)}
-.st.hot em{color:var(--or2)}
-.preview{margin-top:40px;border:1px solid #4A3F39;border-radius:32px;aspect-ratio:16/6;display:flex;align-items:center;justify-content:center;gap:14px;color:#B3A9A2;overflow:hidden;position:relative}
-.preview video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.steps{display:grid;grid-template-columns:7fr 13fr 15fr 7fr 6fr minmax(70px,2fr);gap:3px;margin-top:22px}
+.st{display:flex;flex-direction:column;gap:4px;padding-right:14px}
+.st em{font-family:Manrope,sans-serif;font-style:normal;font-size:13px;color:var(--mute);white-space:nowrap}
+.st b{font-weight:500;font-size:18px;white-space:nowrap}
+.st span{font-size:14px;line-height:1.6;color:var(--ink2)}
+.st.hot em{color:var(--ord)}
 /* level */
-#level{padding-block:112px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:40px 64px;align-items:center}
-.ladder{display:flex;flex-direction:column;gap:10px}
-.lv{border-radius:999px;padding:20px 30px;display:grid;grid-template-columns:auto 1fr auto;gap:16px;align-items:center;font-size:17px}
-.lv small{font-size:14px;color:var(--mute);white-space:nowrap}
-.lv strong{white-space:nowrap}
-.lv span{font-size:14px;color:var(--ink2);text-align:right}
-.l1{background:var(--ivory)}.l2{background:#FCE4D4;margin-left:6%}.l3{background:#FFB38F;margin-left:12%}.l4{background:var(--or);margin-left:18%}
-.l4 small,.l4 span{color:#3A1A08}
-.note{font-size:14px;color:var(--mute);margin-top:6px}
+.lv{display:grid;grid-template-columns:110px 160px minmax(0,1fr) auto;gap:20px;align-items:center;padding-block:26px;border-bottom:1px solid var(--line)}
+.lvs{border-top:1px solid var(--line)}
+.lv small{font-size:14px;color:var(--mute)}
+.lv strong{font-weight:500;font-size:22px;letter-spacing:-.02em}
+.lv span{color:var(--ink2);font-size:15.5px}
+.lv i{display:flex;gap:4px}
+.lv i u{width:22px;height:6px;border-radius:3px;background:var(--line);text-decoration:none}
+.lv i u.on{background:var(--or)}
+.note{font-size:14px;color:var(--mute);margin-top:20px}
 /* careers */
-#careers{padding-block:0 112px}
-.dark{background:var(--ink);color:#fff;border-radius:48px;padding:clamp(32px,5vw,64px)}
-.ladder4{list-style:none;margin:40px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
-.ladder4 li{background:var(--night);border-radius:28px;padding:26px;display:flex;flex-direction:column;gap:8px}
-.ladder4 li:last-child{background:var(--or);color:var(--ink)}
-.ladder4 strong{font-size:22px}
-.ladder4 span{font-size:15px;line-height:1.6;color:var(--line)}
-.ladder4 li:last-child span{color:#2B1A10}
-.perks{display:flex;flex-wrap:wrap;gap:20px;align-items:center;justify-content:space-between;margin-top:32px}
-.perks p{font-size:16px;line-height:1.7;color:var(--line);flex:1 1 420px}
-.white{background:#fff;color:var(--ink);font-size:17px;padding:17px 30px}
+.career{position:relative;color:#fff;background:var(--night);overflow:hidden}
+.career .bgimg{position:absolute;top:0;bottom:0;right:0;left:auto;width:62%;height:100%;object-fit:cover;object-position:50% 25%;opacity:.7}
+.career::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#1E1714 0,#1E1714 38%,rgba(30,23,20,.55) 62%,rgba(30,23,20,.1) 100%)}
+.career .wrap{position:relative;z-index:2}
+.career .tag{color:var(--haze2)}
+.career .lead{color:rgba(255,255,255,.8)}
+.ladder{list-style:none;margin:56px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid rgba(255,255,255,.25);max-width:980px}
+.ladder li{padding:24px 20px 0 0;display:flex;flex-direction:column;gap:6px}
+.ladder em{font-family:Manrope,sans-serif;font-style:normal;font-size:13px;color:var(--haze2)}
+.ladder strong{font-weight:500;font-size:21px}
+.ladder span{font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.75)}
+.perks{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:48px;max-width:980px}
+.perks p{flex:1 1 380px;color:rgba(255,255,255,.75);font-size:15px}
+.btn-white{background:#fff;color:var(--ink)}
 /* crew */
-#crew{background:var(--peach);padding-block:112px}
-.crewgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 64px;align-items:start}
-.card{background:var(--ink);color:#fff;border-radius:32px;padding:30px;display:flex;gap:22px;align-items:center;max-width:400px;box-shadow:0 30px 60px -30px rgba(194,65,12,.6);transform:rotate(-3deg);margin-top:28px}
-.card .mk{width:78px;height:78px;background:var(--or);border-radius:24px;display:flex;align-items:center;justify-content:center;gap:16px;flex:none}
-.card .mk i{width:9px;height:9px;background:var(--ink);border-radius:50%}
-.card small{display:block;font-size:15px;color:var(--line)}
-.card b{font-weight:900;font-size:42px;letter-spacing:-.04em;line-height:1.1}
-form{background:#fff;border-radius:36px;padding:clamp(24px,4vw,40px);display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 80px -48px rgba(120,40,0,.35)}
-.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--ivory);border-radius:999px;padding:4px}
-.seg label{display:block;text-align:center;padding:12px 8px;border-radius:999px;font-size:15px;font-weight:700;cursor:pointer;color:var(--ink2)}
+.crew{background:linear-gradient(170deg,#F8E6D8 0,#F2D3BD 55%,#E9B998 100%)}
+.crewgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:48px 72px;align-items:start}
+.card{margin-top:40px;background:var(--ink);color:#fff;border-radius:24px;padding:28px 30px;display:flex;gap:20px;align-items:center;max-width:380px;box-shadow:0 30px 60px -30px rgba(120,50,10,.55);transform:rotate(-2.5deg)}
+.card .mk{width:64px;height:64px;background:var(--or);border-radius:18px;display:flex;align-items:center;justify-content:center;gap:12px;flex:none}
+.card .mk i{width:7px;height:7px;background:#fff;border-radius:50%}
+.card small{display:block;font-size:14px;color:rgba(255,255,255,.7)}
+.card b{font-family:Manrope,sans-serif;font-weight:500;font-size:38px;letter-spacing:-.02em;line-height:1.15}
+.sample{font-size:13px;color:var(--ink2);margin-top:14px}
+form{background:var(--paper);border-radius:28px;padding:clamp(24px,4vw,44px);display:flex;flex-direction:column;gap:18px;box-shadow:0 40px 80px -50px rgba(110,45,10,.45)}
+.seg{display:grid;grid-template-columns:1fr 1fr;background:var(--bg);border-radius:999px;padding:4px;border:1px solid var(--line)}
+.seg label{display:block;text-align:center;padding:11px 8px;border-radius:999px;font-size:15px;font-weight:500;cursor:pointer;color:var(--ink2)}
 .seg input{position:absolute;opacity:0;pointer-events:none}
 .seg input:checked+label{background:var(--ink);color:#fff}
-.seg input:focus-visible+label{outline:3px solid var(--or);outline-offset:2px}
-.f{display:flex;flex-direction:column;gap:8px;font-size:15px;font-weight:700}
-.f input,.f select{font-size:16px;padding:16px 18px;border:1px solid transparent;background:var(--ivory);border-radius:16px;color:var(--ink);width:100%}
-.f input:focus,.f select:focus{border-color:var(--or);outline:none}
-.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.5;color:var(--ink2)}
-.agree input{width:20px;height:20px;margin:1px 0 0;accent-color:var(--or);flex:none}
-details{font-size:13px;color:var(--ink2);background:var(--ivory);border-radius:16px;padding:12px 16px}
-summary{cursor:pointer;font-weight:700;font-size:14px}
-details p{margin-top:8px;line-height:1.6}
-.send{background:var(--or);color:var(--ink);font-size:17px;font-weight:700;padding:18px;border:0;border-radius:999px;cursor:pointer}
-.send:hover{background:var(--or2)}
+.seg input:focus-visible+label{outline:2px solid var(--or);outline-offset:2px}
+.f{display:flex;flex-direction:column;gap:8px;font-size:14px;font-weight:500;color:var(--ink2)}
+.f input,.f select{font-size:16px;padding:15px 16px;border:1px solid var(--line);background:var(--bg);border-radius:14px;color:var(--ink);width:100%}
+.f input:focus,.f select:focus{border-color:var(--or);outline:none;background:#fff}
+.agree{display:flex;gap:10px;align-items:flex-start;font-size:14px;line-height:1.55;color:var(--ink2)}
+.agree input{width:19px;height:19px;margin:2px 0 0;accent-color:var(--or);flex:none}
+details{font-size:13px;color:var(--ink2);background:var(--bg);border-radius:14px;padding:12px 16px}
+summary{cursor:pointer;font-weight:500;font-size:14px}
+details p{margin-top:8px;line-height:1.65}
+.send{width:100%;padding:18px}
 .send:disabled{opacity:.6;cursor:wait}
-.msg{font-size:15px;line-height:1.6;border-radius:16px;padding:14px 16px}
-.ok{background:#E8F5E4;color:#1F4D17}
-.err{background:#FDE8E4;color:#8A1C0B}
+.msg{font-size:15px;line-height:1.6;border-radius:14px;padding:14px 16px}
+.ok{background:#EAF4E6;color:#24501B}
+.err{background:#FBE9E4;color:#8A1C0B}
 .hp{position:absolute;left:-9999px}
-footer{padding-block:48px 64px;display:flex;flex-wrap:wrap;gap:16px 32px;justify-content:space-between;align-items:flex-start;font-size:14px;color:var(--mute)}
-footer .logo b{font-size:22px}
-footer p{line-height:1.8}
-@media (max-width:900px){
+footer{background:var(--night);color:rgba(255,255,255,.65);font-size:14px}
+footer .wrap{padding-block:56px 64px;display:flex;flex-wrap:wrap;gap:24px 48px;justify-content:space-between;align-items:flex-start}
+footer .logo{color:#fff}
+footer p{line-height:1.9}
+@media (max-width:1000px){
 .menu{display:none}
-.claims,.trio{grid-template-columns:minmax(0,1fr)}
-.t{min-height:0}
-#level,.crewgrid{grid-template-columns:minmax(0,1fr)}
-.ladder4{grid-template-columns:repeat(2,minmax(0,1fr))}
+.top,.split,.crewgrid{grid-template-columns:minmax(0,1fr)}
+.three{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.three>div:last-child{grid-column:1/-1}
+.three>div:last-child .ph{aspect-ratio:21/9}
+.split .ph{aspect-ratio:16/10}
 .steps{grid-template-columns:repeat(3,minmax(0,1fr));row-gap:22px}
+.ladder{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:16px}
+.lv{grid-template-columns:90px 140px minmax(0,1fr)}
+.lv i{display:none}
 }
-@media (max-width:600px){
-.stage{border-radius:28px}
-.claim,.t{border-radius:26px;padding:26px}
-.ladder4{grid-template-columns:minmax(0,1fr)}
-.lv{padding:16px 22px;grid-template-columns:auto 1fr}
-.lv span{grid-column:1/-1;text-align:left}
-.l2,.l3,.l4{margin-left:0}
+@media (max-width:640px){
+.hero{height:86svh;min-height:560px}
+.hero .wrap{grid-template-columns:minmax(0,1fr)}
+.figs{gap:22px}
+.figs b{font-size:32px}
+.hero .sub{font-size:16px}
+.head-cta{padding:9px 16px}
+.logo small{display:none}
+.three{grid-template-columns:minmax(0,1fr)}
+.three>div:last-child .ph{aspect-ratio:4/3}
+.film{grid-template-columns:minmax(0,1fr)}
+.film .b{grid-template-columns:1fr 1fr;grid-template-rows:none}
+.film .b .ph{aspect-ratio:1}
 .steps{grid-template-columns:repeat(2,minmax(0,1fr))}
-.card{transform:rotate(-2deg)}
-.preview{aspect-ratio:16/10}
+.r{grid-template-columns:72px minmax(0,1fr)}
+.r strong{font-size:24px}
+.lv{grid-template-columns:64px minmax(0,1fr);row-gap:4px}
+.lv span{grid-column:2}
+.ladder{grid-template-columns:minmax(0,1fr)}
+.career::after{background:linear-gradient(180deg,rgba(30,23,20,.6) 0,rgba(30,23,20,.92) 40%)}
+.career .bgimg{width:100%}
+.card{transform:rotate(-1.5deg)}
 }
-@media (prefers-reduced-motion:reduce){.face,.bar{animation:none!important}html{scroll-behavior:auto}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
 </style>
 </head>
 <body>
 
-<header>
+<header id="hdr">
 <div class="wrap">
 <nav>
-<a class="logo" href="#top" aria-label="떼필라 처음으로"><span class="mark"><i></i><i></i></span><b>떼필라</b></a>
+<a class="logo" href="#top" aria-label="떼필라 처음으로"><span class="mark"><i></i><i></i></span><b>떼필라</b><small>TTEPILA</small></a>
 <div class="menu">
-<a href="#why">소개</a><a href="#class">수업</a><a href="#level">레벨</a><a href="#crew">1기 크루</a><a href="#careers">인재채용</a>
+<a href="#concept">소개</a><a href="#class">수업</a><a href="#level">레벨</a><a href="#careers">인재채용</a><a href="#crew">1기 크루</a>
 </div>
-<a class="pill cta" href="#crew">사전 등록</a>
+<a class="head-cta" href="#crew">사전 등록</a>
 </nav>
 </div>
-<div class="bar"></div>
 </header>
 
 <main>
-<section id="top" class="wrap">
-<div class="stage">
-<svg id="studio" viewBox="0 0 1200 680" preserveAspectRatio="xMidYMax slice" role="img" aria-label="떼필라 스튜디오: 리포머 15대 위에서 떼나 15명이 함께 운동하는 모습"></svg>
-<!-- 수업 영상이 준비되면 hero.mp4 파일을 이 페이지와 같은 폴더에 올리세요. 자동으로 그림 대신 영상이 나옵니다. -->
-<video id="heroVideo" autoplay muted loop playsinline preload="metadata" hidden>
+<section class="hero" id="top">
+<video id="heroVideo" autoplay muted loop playsinline preload="auto" poster="assets/poster.jpg" aria-label="떼필라 리포머 그룹 수업 영상">
 <source src="hero.mp4" type="video/mp4">
 </video>
-<div class="shade"></div>
-<div class="copy">
-<div>
-<p class="where">리포머 그룹 필라테스 · 1호점 오픈 준비 중</p>
-<h1>다 같이,<br>한 번 더.</h1>
-</div>
-<a class="pill big" href="#crew">1기 크루 사전 등록</a>
-</div>
-</div>
-<div class="claims">
-<div class="claim c1">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#1F1A17" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="4" width="13" height="9" rx="1.5"/><path d="M9 13v3M6 16.5h6"/><circle cx="19" cy="7.5" r="2"/><path d="M16.5 20v-3.5a2.5 2.5 0 0 1 5 0V20"/></svg>
-<div><strong>모니터 + 강사</strong><span>동작은 화면이 보여주고, 강사는 내 자세만 봐요</span></div>
-</div>
-<div class="claim c2">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#FF7A3D" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><rect x="2" y="12" width="20" height="4" rx="1"/><path d="M4 16v3M20 16v3M7 12V9h5v3M17 12V7"/></svg>
-<div><strong>리포머만 해요</strong><span>50분 모두 리포머와 콤비 리포머 위에서, 매트 수업은 없어요</span></div>
-</div>
-<div class="claim c3">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#C2410C" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 20v-5M10 20V10M16 20V6M22 20V3"/></svg>
-<div><strong>수준·강도별 클래스</strong><span>내 레벨과 원하는 강도에 맞는 반을 골라요</span></div>
-</div>
-</div>
-</section>
-
-<section id="why" class="wrap">
-<h2 class="h2">그룹의 에너지에,<br>1:1의 정확함을 더했어요</h2>
-<div class="trio">
-<div class="t t1"><strong>같이</strong><h3>15:1 리포머 그룹</h3><p>옆 사람이 버티는 걸 보면 나도 한 번 더 버티게 돼요. 메인 수업은 조명을 낮추고 음악을 크게, 15명이 같은 박자로 움직여요.</p></div>
-<div class="t t2"><strong>따로</strong><h3>1:1 개인 레슨</h3><p>그룹에서 어려운 동작, 내 몸에만 필요한 교정은 개인 레슨실에서 따로 잡아요.</p></div>
-<div class="t t3"><strong>다시</strong><h3>분기별 체형평가</h3><p>석 달마다 몸을 다시 보고, 다음 레벨과 수업을 함께 정해요.</p></div>
-</div>
-</section>
-
-<section id="class">
 <div class="wrap">
-<div class="row">
-<h2 class="h2">50분,<br>이렇게 흘러가요</h2>
-<p class="lead">본사가 분기마다 새로 짜는 수업 카드와 진행 영상으로, 어느 강사 수업이든 같은 구성이에요. 화면 속 떼나가 오늘 자극할 부위를 보여주고, 현장 강사가 한 명씩 자세를 잡아 줘요.</p>
+<div>
+<p class="kicker">리포머 그룹 필라테스 · 1호점 오픈 준비 중</p>
+<h1>다 같이,<br>한 번 더.</h1>
+<p class="sub">15대의 리포머가 같은 박자로 움직이고, 화면이 동작을, 강사는 당신의 자세를 봅니다.</p>
+<div class="acts"><a class="btn btn-or" href="#crew">1기 크루 사전 등록</a><a class="btn btn-line" href="#class">수업 둘러보기</a></div>
 </div>
-<div class="flow">
+<div class="figs" aria-label="떼필라 숫자">
+<div><b>15</b><span>리포머</span></div>
+<div><b>50</b><span>분 수업</span></div>
+<div><b>4</b><span>레벨</span></div>
+</div>
+</div>
+</section>
+
+<section class="sec" id="concept">
+<div class="wrap">
+<div class="top">
+<h2 class="h2">혼자 하면 작심삼일,<br><b>떼로 하면 습관.</b></h2>
+<p class="lead">떼필라는 리포머 그룹 수업에 화면과 현장 강사를 함께 둡니다. 동작은 화면이 정확하게 보여주고, 강사는 한 명 한 명의 자세를 잡아 줘요.</p>
+</div>
+<div class="three">
+<div><div class="ph"><img src="assets/monitor.jpg" alt="스튜디오 앞 화면에 리포머 동작이 나오고 회원들이 따라 하는 모습" loading="lazy"></div><h3>모니터 + 강사</h3><p>동작은 화면이 보여주고, 강사는 내 자세만 봐요.</p></div>
+<div><div class="ph"><img src="assets/overhead.jpg" alt="위에서 내려다본 리포머 여러 대가 두 줄로 놓인 스튜디오" loading="lazy"></div><h3>리포머만 해요</h3><p>50분 모두 리포머와 콤비 리포머 위에서. 매트 수업은 없어요.</p></div>
+<div><div class="ph"><img src="assets/studio.jpg" alt="오렌지 밴드를 든 회원들과 앞에서 수업을 이끄는 강사" loading="lazy"></div><h3>수준·강도별 클래스</h3><p>내 레벨과 원하는 강도에 맞는 반을 골라요.</p></div>
+</div>
+</div>
+</section>
+
+<section class="sec" style="padding-top:0">
+<div class="wrap split">
+<div class="ph"><img src="assets/plank.jpg" alt="나란히 사이드 플랭크를 하며 웃는 회원들" loading="lazy" style="object-position:40% 50%"></div>
+<div>
+<p class="tag">TOGETHER &amp; ONE-ON-ONE</p>
+<h2 class="h2" style="margin-top:16px">그룹의 에너지에,<br><b>1:1의 정확함을 더했어요</b></h2>
+<div class="rows">
+<div class="r"><strong>같이</strong><div><h3>15:1 리포머 그룹</h3><p>옆 사람이 버티는 걸 보면 나도 한 번 더 버티게 돼요.</p></div></div>
+<div class="r"><strong>따로</strong><div><h3>1:1 개인 레슨</h3><p>그룹에서 어려운 동작, 내 몸에만 필요한 교정은 개인 레슨실에서.</p></div></div>
+<div class="r"><strong>다시</strong><div><h3>분기별 체형평가</h3><p>석 달마다 몸을 다시 보고, 다음 레벨과 수업을 함께 정해요.</p></div></div>
+</div>
+</div>
+</div>
+</section>
+
+<section class="sec class" id="class">
+<div class="wrap">
+<div class="top">
+<h2 class="h2">50분,<br><b>이렇게 흘러가요</b></h2>
+<p class="lead">본사가 분기마다 새로 짜는 수업 카드와 진행 영상으로, 어느 강사 수업이든 같은 구성이에요.</p>
+</div>
 <div class="track" aria-hidden="true">
-<i style="flex:7;background:#6B4A3A"></i><i style="flex:13;background:#FF7A3D"></i><i style="flex:15;background:#FF5F1F"></i><i style="flex:7;background:#FFFFFF"></i><i style="flex:6;background:#8C6B5A"></i><i style="flex:2;background:#B3A9A2"></i>
+<i style="flex:7;background:var(--oak)"></i><i style="flex:13;background:#E07A45"></i><i style="flex:15;background:var(--or)"></i><i style="flex:7;background:var(--ord)"></i><i style="flex:6;background:var(--haze2)"></i><i style="flex:2;background:var(--line)"></i>
 </div>
 <div class="steps">
-<div class="st"><em>0–7분</em><b>웜업</b><span>풋워크로 시작, 첫 동작부터 15명이 같은 카운트로</span></div>
+<div class="st"><em>0–7분</em><b>웜업</b><span>풋워크로 시작, 첫 동작부터 같은 카운트로</span></div>
 <div class="st hot"><em>7–20분</em><b>블록 1</b><span>그날의 메인 부위를 리포머로 집중해서</span></div>
 <div class="st hot"><em>20–35분</em><b>블록 2</b><span>리포머 또는 타워 동작, 스프링 교체는 한 번에</span></div>
 <div class="st hot"><em>35–42분</em><b>떼 챌린지</b><span>같은 음악에 맞춰 다 같이 버티는 하이라이트</span></div>
 <div class="st"><em>42–48분</em><b>릴리즈</b><span>조명을 낮추고 쓴 근육을 풀어요</span></div>
-<div class="st tiny"><em>48–50분</em><b>박수</b><span>다 같이 마무리</span></div>
+<div class="st"><em>48–50분</em><b>박수</b><span>다 같이</span></div>
 </div>
+<div class="film">
+<div class="ph a"><img src="assets/wide.jpg" alt="노을빛 스튜디오에서 리포머 위의 회원들이 함께 운동하는 모습" loading="lazy"></div>
+<div class="b">
+<div class="ph"><img src="assets/touch.jpg" alt="강사가 회원의 어깨를 잡아 자세를 교정하는 모습" loading="lazy" style="object-position:60% 40%"></div>
+<div class="ph"><img src="assets/arm.jpg" alt="오렌지 밴드를 당기며 집중하는 회원" loading="lazy"></div>
 </div>
-<div class="preview" id="preview">
-<svg width="44" height="44" viewBox="0 0 24 24" fill="none" stroke="#B3A9A2" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M10 8.5v7l6-3.5z" fill="#B3A9A2"/></svg>
-<span>수업 미리보기 영상 준비 중</span>
-<!-- 30초 미리보기 영상은 preview.mp4 로 올리면 자동으로 재생됩니다. -->
-<video id="previewVideo" controls muted playsinline preload="metadata" hidden>
-<source src="preview.mp4" type="video/mp4">
-</video>
 </div>
 </div>
 </section>
 
-<section id="level" class="wrap">
-<div>
-<h2 class="h2">처음이어도<br>괜찮아요</h2>
-<p class="lead" style="margin-top:16px">첫 수업 전 체형평가로 시작 레벨을 정하고, 같은 레벨끼리 수업해요. 입문 수업 4회면 기초로, 그다음부터는 강사와 함께 한 계단씩 올라가요.</p>
+<section class="sec" id="level">
+<div class="wrap">
+<div class="top">
+<h2 class="h2">처음이어도<br><b>괜찮아요</b></h2>
+<p class="lead">첫 수업 전 체형평가로 시작 레벨을 정하고, 같은 레벨끼리 수업해요. 입문 수업 4회면 기초로, 그다음부터는 강사와 함께 한 계단씩 올라가요.</p>
 </div>
-<div class="ladder">
-<div class="lv l1"><small>입문</small><strong>떼 베이직</strong><span>기구 사용법·호흡·정렬</span></div>
-<div class="lv l2"><small>기초</small><strong>떼 코어</strong><span>코어와 전신 기본 시퀀스</span></div>
-<div class="lv l3"><small>중급</small><strong>떼 파워</strong><span>타워 활용 고강도</span></div>
-<div class="lv l4"><small>고급</small><strong>떼 파워</strong><span>빠른 전환, 떼 챌린지 90초</span></div>
+<div class="lvs">
+<div class="lv"><small>입문</small><strong>떼 베이직</strong><span>기구 사용법, 호흡, 기본 정렬. 신규 크루 필수</span><i aria-hidden="true"><u class="on"></u><u></u><u></u><u></u></i></div>
+<div class="lv"><small>기초</small><strong>떼 코어</strong><span>코어와 전신을 쓰는 기본 시퀀스, 떼 챌린지 30초</span><i aria-hidden="true"><u class="on"></u><u class="on"></u><u></u><u></u></i></div>
+<div class="lv"><small>중급</small><strong>떼 파워</strong><span>타워를 활용한 고강도 시퀀스, 떼 챌린지 60초</span><i aria-hidden="true"><u class="on"></u><u class="on"></u><u class="on"></u><u></u></i></div>
+<div class="lv"><small>고급</small><strong>떼 파워</strong><span>고강도 연결 동작과 빠른 전환, 떼 챌린지 90초</span><i aria-hidden="true"><u class="on"></u><u class="on"></u><u class="on"></u><u class="on"></u></i></div>
+</div>
 <p class="note">모든 레벨 공통으로 이완·회복 수업 떼 스트레치가 있어요.</p>
 </div>
 </section>
 
-<section id="careers" class="wrap">
-<div class="dark">
-<div class="row">
-<h2 class="h2">강사로 시작해<br>원장이 되는 곳</h2>
-<p class="lead">본사 커리큘럼으로 수업하고, 분명한 단계로 성장해요. 원장이 되면 지분에 참여해 지점의 동업자가 돼요.</p>
-</div>
-<ol class="ladder4">
-<li><strong>교육생</strong><span>3개월 교육, 최저시급을 받으며 배우고 테스트 통과 시 강사로</span></li>
-<li><strong>강사</strong><span>떼필라 커리큘럼으로 그룹·1:1 수업, 등급별 수업료</span></li>
-<li><strong>수석강사</strong><span>상주 직원, 강사 팀을 이끌고 1:1 팀 매출 인센티브</span></li>
-<li><strong>원장</strong><span>지분 5~70% 참여로 지점의 동업자가 돼요</span></li>
+<section class="sec career" id="careers">
+<img class="bgimg" src="assets/coach.jpg" alt="">
+<div class="wrap">
+<p class="tag">CAREERS</p>
+<h2 class="h2" style="margin-top:16px">강사로 시작해<br><b>원장이 되는 곳</b></h2>
+<p class="lead" style="margin-top:20px">본사 커리큘럼으로 수업하고, 분명한 단계로 성장해요. 원장이 되면 지분에 참여해 지점의 동업자가 돼요.</p>
+<ol class="ladder">
+<li><em>STEP 1</em><strong>교육생</strong><span>3개월 교육, 급여를 받으며 배우고 테스트 통과 시 강사로</span></li>
+<li><em>STEP 2</em><strong>강사</strong><span>떼필라 커리큘럼으로 그룹·1:1 수업, 등급별 수업료</span></li>
+<li><em>STEP 3</em><strong>수석강사</strong><span>상주 직원, 강사 팀을 이끌고 1:1 팀 매출 인센티브</span></li>
+<li><em>STEP 4</em><strong>원장</strong><span>지분 5~70% 참여로 지점의 동업자</span></li>
 </ol>
 <div class="perks">
 <p>분기 워크숍 연 4회, 1년 이상 근무 시 연차 추가와 가족 할인 50%, 수석강사부터 명절 보너스</p>
-<a class="pill white" href="#crew" data-type="apply">강사·교육생 지원하기</a>
+<a class="btn btn-white" href="#crew" data-type="apply">강사·교육생 지원하기</a>
 </div>
 </div>
 </section>
 
-<section id="crew">
+<section class="sec crew" id="crew">
 <div class="wrap crewgrid">
 <div>
-<h2 class="h2">첫 번째 크루가<br>되어 주세요</h2>
+<p class="tag">FOUNDING CREW</p>
+<h2 class="h2" style="margin-top:16px">첫 번째 크루가<br><b>되어 주세요</b></h2>
 <p class="lead" style="margin-top:20px">사전 등록하면 나만의 1기 크루 번호가 생겨요. 오픈 소식과 1기 크루 혜택을 가장 먼저 문자로 알려 드려요.</p>
 <div class="card" aria-hidden="true"><div class="mk"><i></i><i></i></div><div><small>떼필라 1기 크루</small><b>No.087</b></div></div>
+<p class="sample">크루 카드 예시</p>
 </div>
 
 <form id="f" name="crew" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
@@ -305,81 +336,43 @@ footer p{line-height:1.8}
 </div>
 <label class="f">이름<input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></label>
 <label class="f">연락처<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
-<label class="f" id="w1"><span id="q1">관심 있는 수업</span><select id="interest" name="interest"></select></label>
-<label class="f" id="w2"><span id="q2">희망 시간대</span><select id="time" name="time"></select></label>
+<label class="f"><span id="q1">관심 있는 수업</span><select id="interest" name="interest"><option>15:1 리포머 그룹</option><option>1:1 개인 레슨</option><option>둘 다 궁금해요</option></select></label>
+<label class="f"><span id="q2">희망 시간대</span><select id="time" name="time"><option>오전</option><option>점심</option><option>오후</option><option>저녁</option></select></label>
 <label class="agree"><input id="ok" name="agree" type="checkbox" value="동의" required><span>안내를 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
 <details>
 <summary>개인정보 수집·이용 안내</summary>
 <p>수집 항목: 이름, 연락처, 선택한 수업·시간대 또는 경력<br>이용 목적: 오픈 안내, 1기 크루 혜택 안내, 채용 연락<br>보유 기간: 목적 달성 후 6개월 또는 동의 철회 시까지 보관 후 파기<br>동의를 거부할 수 있으며, 거부하면 신청이 접수되지 않아요.</p>
 </details>
-<button class="send" id="send" type="submit">크루 번호 받기</button>
+<button class="btn btn-or send" id="send" type="submit">크루 번호 받기</button>
 <div id="msg" role="status" aria-live="polite"></div>
 </form>
 </div>
 </section>
 </main>
 
-<footer class="wrap">
+<footer>
+<div class="wrap">
 <div>
-<a class="logo" href="#top"><span class="mark"><i></i><i></i></span><b>떼필라</b></a>
-<p style="margin-top:12px">상호 떼필라 · 대표 OOO · 사업자등록번호 000-00-00000<br>주소 오픈 지점 주소 · 문의 000-0000-0000</p>
+<a class="logo" href="#top"><span class="mark"><i></i><i></i></span><b>떼필라</b><small>TTEPILA</small></a>
+<p style="margin-top:16px">상호 떼필라 · 대표 OOO · 사업자등록번호 000-00-00000<br>주소 오픈 지점 주소 · 문의 000-0000-0000</p>
 </div>
 <p>© 2026 떼필라. All rights reserved.</p>
+</div>
 </footer>
 
 <script>
 {
-/* --- studio picture: 15 reformers, 15 떼나 riding in a wave --- */
-const svg = document.getElementById('studio');
-const NS = 'http://www.w3.org/2000/svg';
-let out = '';
-out += '<defs><linearGradient id="wall" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2A231F"/><stop offset="1" stop-color="#1F1A17"/></linearGradient><linearGradient id="floor" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#3A2F29"/><stop offset="1" stop-color="#17120F"/></linearGradient></defs>';
-out += '<rect width="1200" height="680" fill="url(#wall)"/>';
-out += '<rect y="300" width="1200" height="380" fill="url(#floor)"/>';
-out += '<rect x="0" y="296" width="1200" height="4" fill="#FF5F1F" opacity=".85"/>';
-/* monitor */
-out += '<rect x="440" y="70" width="320" height="180" rx="14" fill="#0F0C0B" stroke="#4A3F39" stroke-width="3"/>';
-out += '<rect x="456" y="86" width="288" height="148" rx="6" fill="#26201C"/>';
-out += '<rect x="474" y="208" width="252" height="10" rx="5" fill="#3A2F29"/><rect x="474" y="208" width="150" height="10" rx="5" fill="#FF5F1F"/>';
-out += '<g transform="translate(600 196)"><rect x="-70" y="-6" width="140" height="10" rx="5" fill="#8C817A"/><path d="M-40 -12 q20 -38 46 -38 q20 0 30 30" stroke="#F6F4F2" stroke-width="12" fill="none" stroke-linecap="round"/><circle cx="-10" cy="-52" r="10" fill="#FF5F1F"/><rect x="-62" y="-92" width="40" height="38" rx="10" fill="#FFFFFF"/><rect x="-52" y="-78" width="4" height="10" rx="2" fill="#1F1A17"/><rect x="-38" y="-78" width="4" height="10" rx="2" fill="#1F1A17"/></g>';
-/* rows of reformers, back to front */
-const rows = [{y:350,s:.62,n:5},{y:450,s:.8,n:5},{y:575,s:1,n:5}];
-let k = 0;
-rows.forEach((r, ri) => {
-  const gap = 1200 / r.n;
-  for (let i = 0; i < r.n; i++) {
-    const cx = gap * (i + .5);
-    const lead = ri === 2 && i === 2;
-    const d = ((i * .16) + ri * .08).toFixed(2);
-    const s = r.s;
-    const w = 190 * s, h = 18 * s;
-    out += `<g transform="translate(${cx} ${r.y})">`;
-    out += `<ellipse cx="0" cy="${30*s}" rx="${w*.62}" ry="${10*s}" fill="#000" opacity=".35"/>`;
-    out += `<rect x="${-w/2}" y="0" width="${w}" height="${h}" rx="${h/2}" fill="#4D4540"/>`;
-    out += `<rect x="${-w/2+6*s}" y="${-10*s}" width="${w*.42}" height="${12*s}" rx="${6*s}" fill="${lead?'#FF5F1F':'#8C817A'}"/>`;
-    out += `<rect x="${w/2-14*s}" y="${-34*s}" width="${8*s}" height="${36*s}" rx="${4*s}" fill="#6B625C"/>`;
-    out += `<rect x="${-w/2+4*s}" y="${h}" width="${6*s}" height="${16*s}" fill="#2E2724"/><rect x="${w/2-10*s}" y="${h}" width="${6*s}" height="${16*s}" fill="#2E2724"/>`;
-    /* body lying on carriage, legs to footbar */
-    out += `<path d="M${-w/2+20*s} ${-14*s} L${w*.05} ${-16*s} L${w/2-18*s} ${-30*s}" stroke="#F6F4F2" stroke-width="${12*s}" fill="none" stroke-linecap="round" stroke-linejoin="round"/>`;
-    out += `<g class="face" style="animation-delay:${d}s"><rect x="${-w/2-6*s}" y="${-44*s}" width="${36*s}" height="${32*s}" rx="${9*s}" fill="${lead?'#FF5F1F':'#FFFFFF'}"/><rect x="${-w/2+4*s}" y="${-33*s}" width="${3.5*s}" height="${9*s}" rx="${1.7*s}" fill="#1F1A17"/><rect x="${-w/2+15*s}" y="${-33*s}" width="${3.5*s}" height="${9*s}" rx="${1.7*s}" fill="#1F1A17"/></g>`;
-    out += '</g>';
-    k++;
-  }
-});
-svg.innerHTML = out;
+/* header turns solid after the film */
+const hdr = document.getElementById('hdr');
+const hero = document.getElementById('top');
+const io = new IntersectionObserver(([e]) => hdr.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-72px 0px 0px 0px' });
+io.observe(hero);
 
-/* --- videos: show only when the file exists --- */
-const useVideo = (id, hideEls) => {
-  const v = document.getElementById(id);
-  if (!v) return;
-  v.addEventListener('loadeddata', () => { v.hidden = false; hideEls.forEach(e => e && (e.style.visibility = 'hidden')); }, { once: true });
-  try { v.load(); } catch (e) {}
-};
-useVideo('heroVideo', [svg]);
-const pv = document.getElementById('preview');
-useVideo('previewVideo', [...pv.querySelectorAll(':scope > svg, :scope > span')]);
+/* film: play when visible */
+const v = document.getElementById('heroVideo');
+if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 
-/* --- form: two modes --- */
+/* form: two modes */
 const opts = {
   crew: { q1: '관심 있는 수업', a1: ['15:1 리포머 그룹', '1:1 개인 레슨', '둘 다 궁금해요'], q2: '희망 시간대', a2: ['오전', '점심', '오후', '저녁'], btn: '크루 번호 받기' },
   apply: { q1: '지원 분야', a1: ['강사 (경력 있음)', '교육생 (3개월 교육부터)'], q2: '필라테스 강사 경력', a2: ['없음', '1년 미만', '1~3년', '3년 이상'], btn: '지원 접수하기' }
@@ -395,7 +388,6 @@ const fill = mode => {
 };
 const mode = () => document.getElementById('t-apply').checked ? 'apply' : 'crew';
 f.addEventListener('change', e => { if (e.target.name === 'type') fill(mode()); });
-fill('crew');
 document.querySelectorAll('[data-type="apply"]').forEach(a => a.addEventListener('click', () => { document.getElementById('t-apply').checked = true; fill('apply'); }));
 
 const msg = document.getElementById('msg');
