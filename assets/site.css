@@ -9,6 +9,9 @@
 html{scroll-behavior:smooth;scroll-padding-top:76px}
 body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.7 'Noto Sans KR',system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased;word-break:keep-all}
 h1,h2,h3,p{margin:0}
+h2,h3{text-wrap:balance}
+p,li{text-wrap:pretty}
+.sub-m{display:none}
 img{display:block;max-width:100%}
 a{color:inherit}
 a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--or);outline-offset:3px}
@@ -216,5 +219,22 @@ footer p{line-height:1.9}
 .career::after{background:linear-gradient(180deg,rgba(30,23,20,.6) 0,rgba(30,23,20,.92) 40%)}
 .career .bgimg{width:100%}
 .card{transform:rotate(-1.5deg)}
+}
+/* phone: calmer first screen, one-line week rows */
+@media (max-width:640px){
+.hero h1{font-size:clamp(32px,9.4vw,40px);line-height:1.18;letter-spacing:-.04em}
+.hero .kicker{margin-bottom:14px}
+.hero .sub{display:none}
+.hero .sub.sub-m{display:block;margin-top:14px;font-size:15px}
+.hero .acts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px;margin-top:24px}
+.hero .acts .btn{padding:14px 8px;font-size:14px}
+.hero .wrap{gap:24px}
+.week{overflow-x:auto;margin-inline:calc(-1 * max(5vw,16px));padding-inline:max(5vw,16px);scrollbar-width:none;scroll-snap-type:x proximity;scroll-padding-inline:max(5vw,16px)}
+.week::-webkit-scrollbar{display:none}
+.wrow{grid-template-columns:repeat(6,104px);width:max-content}
+.wl{width:max-content;position:sticky;left:0}
+.wd{scroll-snap-align:start}
+.week .note{position:sticky;left:0;width:calc(100vw - 2 * max(5vw,16px))}
+.program .ph{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
