@@ -193,6 +193,7 @@ footer p{line-height:1.9}
 .lv i{display:none}
 }
 @media (max-width:640px){
+.krest{display:none}
 .hero{height:86svh;min-height:560px}
 .hero .wrap{grid-template-columns:minmax(0,1fr)}
 .figs{gap:22px}
