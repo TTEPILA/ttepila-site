@@ -68,6 +68,7 @@ h1{font-weight:300;font-size:clamp(50px,7.6vw,112px);line-height:1.04;letter-spa
 .fix .was{color:var(--mute);font-size:16px;text-decoration:line-through;text-decoration-color:rgba(138,123,113,.5)}
 .fix .arrow{color:var(--or);font-size:20px;text-align:center}
 .fix .now{font-weight:500;font-size:18px;color:var(--ink)}
+.fix .now em{font-style:normal;color:var(--or)}
 @media (max-width:1000px){.storygrid{grid-template-columns:minmax(0,1fr)}}
 @media (max-width:640px){.fix li{grid-template-columns:minmax(0,1fr);gap:4px}.fix .arrow{display:none}.fix .now{font-size:17px}}
 /* program */
