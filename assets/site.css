@@ -60,6 +60,16 @@ h1{font-weight:300;font-size:clamp(50px,7.6vw,112px);line-height:1.04;letter-spa
 .three .ph{aspect-ratio:4/3}
 .three h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:22px}
 .three p{color:var(--ink2);margin-top:8px}
+/* story */
+.story{background:var(--paper)}
+.storygrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 64px;align-items:center}
+.fix{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.fix li{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1.3fr);gap:12px;align-items:center;padding-block:22px;border-bottom:1px solid var(--line)}
+.fix .was{color:var(--mute);font-size:16px;text-decoration:line-through;text-decoration-color:rgba(138,123,113,.5)}
+.fix .arrow{color:var(--or);font-size:20px;text-align:center}
+.fix .now{font-weight:500;font-size:18px;color:var(--ink)}
+@media (max-width:1000px){.storygrid{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:640px){.fix li{grid-template-columns:minmax(0,1fr);gap:4px}.fix .arrow{display:none}.fix .now{font-size:17px}}
 /* program */
 .program{background:var(--paper)}
 .split.rev{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr)}
