@@ -60,15 +60,23 @@ h1{font-weight:300;font-size:clamp(50px,7.6vw,112px);line-height:1.04;letter-spa
 .three .ph{aspect-ratio:4/3}
 .three h3{font-weight:500;font-size:22px;letter-spacing:-.02em;margin-top:22px}
 .three p{color:var(--ink2);margin-top:8px}
-/* days */
-.days{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:-16px 0 48px}
-.days div{background:var(--paper);border:1px solid var(--line);border-radius:18px;padding:22px 24px;display:flex;flex-direction:column;gap:6px}
-.days span{font-size:14.5px;color:var(--ink2)}
-.days b{font-weight:500;font-size:21px;color:var(--or);letter-spacing:-.02em}
-.days .hot{background:var(--or);border-color:var(--or)}
-.days .hot span{color:rgba(255,255,255,.85)}
-.days .hot b{color:#fff}
-@media (max-width:1000px){.days{grid-template-columns:repeat(2,minmax(0,1fr))}}
+/* week */
+.week{margin:-8px 0 64px}
+.wrow{display:grid;grid-template-columns:150px repeat(6,minmax(0,1fr));gap:8px;align-items:stretch;margin-top:8px}
+.wl{display:flex;flex-direction:column;justify-content:center;gap:2px}
+.wl b{font-weight:500;font-size:17px}
+.wl span{font-size:14px;color:var(--mute)}
+.wd{border-radius:16px;padding:16px;min-height:104px;display:flex;flex-direction:column;gap:4px;background:var(--paper);border:1px dashed var(--line)}
+.wd em{font-style:normal;font-family:Manrope,sans-serif;font-size:13px;color:var(--mute)}
+.wd b{font-weight:500;font-size:17px;letter-spacing:-.02em}
+.wd span{font-size:13px;color:var(--ink2)}
+.old .wd.on{background:#EDE7E1;border:1px solid #EDE7E1}
+.old .wd.on b{color:var(--ink2)}
+.new .wl b{color:var(--or)}
+.new .wd.on{background:var(--or);border:1px solid var(--or);color:#fff}
+.new .wd.on em,.new .wd.on span{color:rgba(255,255,255,.85)}
+@media (max-width:1000px){.wrow{grid-template-columns:repeat(6,minmax(0,1fr))}.wl{grid-column:1/-1;flex-direction:row;gap:10px;align-items:baseline;margin-top:12px}}
+@media (max-width:640px){.wrow{grid-template-columns:repeat(3,minmax(0,1fr))}.wd{min-height:84px;padding:12px}.wd b{font-size:15px}}
 /* story */
 .story{background:var(--paper)}
 .storygrid{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:40px 64px;align-items:center}
