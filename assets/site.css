@@ -126,8 +126,8 @@ h1{font-weight:300;font-size:clamp(50px,7.6vw,112px);line-height:1.04;letter-spa
 .ladder span{font-size:14.5px;line-height:1.65;color:rgba(255,255,255,.75)}
 .perks{display:flex;flex-wrap:wrap;gap:20px 40px;align-items:center;margin-top:48px;max-width:980px}
 .perks p{flex:1 1 380px;color:rgba(255,255,255,.75);font-size:15px}
-.join{color:#fff;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(255,255,255,.5);padding-bottom:4px}
-.join:hover{border-color:#fff}
+.join{color:#F07A3E;font-weight:500;text-decoration:none;border-bottom:1px solid rgba(240,122,62,.6);padding-bottom:4px}
+.join:hover{color:#FF8E55;border-color:#FF8E55}
 .btn-white{background:#fff;color:var(--ink)}
 /* crew */
 .crew{background:linear-gradient(170deg,#F8E6D8 0,#F2D3BD 55%,#E9B998 100%)}

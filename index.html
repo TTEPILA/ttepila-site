@@ -60,7 +60,7 @@
 <li><span class="was">강사마다 다른 수업</span><span class="arrow" aria-hidden="true">→</span><span class="now">본사 커리큘럼, 전 지점 같은 수업</span></li>
 <li><span class="was">부족한 근력 운동</span><span class="arrow" aria-hidden="true">→</span><span class="now">근력 운동이 하고 싶은 날엔 떼 파워+ 수업 예약</span></li>
 <li><span class="was">땀이 안 나는 운동</span><span class="arrow" aria-hidden="true">→</span><span class="now">떼 챌린지, 다 같이 버티는 유산소 블록</span></li>
-<li><span class="was">내 수준과 맞지 않는 반</span><span class="arrow" aria-hidden="true">→</span><span class="now">입문부터 고급까지 4단계 레벨</span></li>
+<li><span class="was">내 수준과 맞지 않는 반</span><span class="arrow" aria-hidden="true">→</span><span class="now">베이직부터 파워+까지 4단계 레벨</span></li>
 </ul>
 </div>
 </div>
@@ -180,7 +180,7 @@
 <div>
 <p class="tag">FOUNDING CREW</p>
 <h2 class="h2" style="margin-top:16px">첫 번째 크루가<br><b>되어 주세요</b></h2>
-<p class="lead" style="margin-top:20px">사전 등록하면 나만의 1기 크루 번호가 생겨요. 오픈 소식과 1기 크루 혜택을 가장 먼저 문자로 알려 드려요.</p>
+<p class="lead" style="margin-top:20px">사전 등록하면 1기 크루 혜택을 가장 먼저 카톡으로 알려 드려요.</p>
 <div class="card" aria-hidden="true"><div class="mk"><i></i><i></i></div><div><small>떼필라 1기 크루</small><b>No.087</b></div></div>
 <p class="sample">크루 카드 예시</p>
 </div>
@@ -245,7 +245,7 @@ f.addEventListener('submit', async e => {
     const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
     if (!r.ok) throw new Error(r.status);
     f.reset();
-    say(`${name}님, 1기 크루 사전 등록이 접수됐어요. 오픈 소식은 문자로 보내 드릴게요.`, true);
+    say(`${name}님, 1기 크루 사전 등록이 접수됐어요. 1기 크루 혜택은 카톡으로 가장 먼저 알려 드릴게요.`, true);
   } catch (err) {
     say('지금은 접수가 되지 않았어요. 잠시 후 다시 시도해 주세요.', false);
   } finally {
