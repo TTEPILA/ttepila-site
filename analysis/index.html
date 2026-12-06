@@ -5,244 +5,63 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>떼필라 체형분석 (강사용)</title>
 <meta name="robots" content="noindex">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@400;500;700;800&display=swap">
 <style>
   :root { --o:#D2561C; --ink:#2A211C; --mut:#8A7B71; --bg:#FAF7F3; }
   * { box-sizing:border-box; }
   body { margin:0; font-family:"Noto Sans KR",-apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif; background:var(--bg); color:var(--ink); }
   header { background:var(--o); color:#fff; padding:18px 24px; font-size:22px; font-weight:800; }
   header small { font-weight:500; opacity:.85; margin-left:8px; font-size:15px; }
-  main { max-width:960px; margin:0 auto; padding:20px 16px 60px; }
-  .card { background:#fff; border-radius:16px; padding:18px 20px; margin-bottom:16px; }
-  h2 { margin:0 0 10px; font-size:19px; }
-  .row { display:flex; gap:12px; flex-wrap:wrap; }
-  label { flex:1; min-width:180px; font-size:14px; color:var(--mut); }
-  input[type=text], input[type=date] { display:block; width:100%; margin-top:4px; padding:12px; font-size:17px; border:1px solid #d2d2d7; border-radius:10px; }
+  main { max-width:760px; margin:0 auto; padding:16px 16px 60px; }
+  #mode { font-size:13px; color:#c77800; margin-bottom:8px; }
+  #steps { display:flex; gap:6px; flex-wrap:wrap; margin-bottom:14px; }
+  #steps span { font-size:13px; padding:6px 10px; border-radius:20px; background:#ece6df; color:var(--mut); }
+  #steps span.on { background:var(--o); color:#fff; font-weight:700; }
+  #steps span.done { background:#2A211C; color:#fff; }
+  .card { background:#fff; border-radius:16px; padding:20px; margin-bottom:16px; }
+  h2 { margin:0 0 6px; font-size:21px; }
+  h3 { margin:0 0 4px; font-size:17px; }
+  .sub { color:var(--mut); margin:0 0 14px; font-size:15px; }
+  .lbl { margin:16px 0 8px; font-size:15px; font-weight:700; }
+  input.t, textarea.t { display:block; width:100%; padding:12px; font-size:17px; border:1px solid #d2d2d7; border-radius:10px; font-family:inherit; }
+  .oin { display:none; width:100%; margin-top:8px; padding:10px 12px; font-size:16px; border:1px solid var(--o); border-radius:10px; }
+  .chips { display:flex; flex-wrap:wrap; gap:8px; }
+  .chip { padding:11px 16px; border:1px solid #d9d0c7; border-radius:24px; font-size:16px; cursor:pointer; background:#fff; user-select:none; }
+  .chip.other { border-style:dashed; color:var(--mut); }
+  .chip.on { background:var(--o); border-color:var(--o); color:#fff; font-weight:700; }
+  .chip.p1::after { content:" ①"; } .chip.p2::after { content:" ②"; }
+  .rng { width:100%; accent-color:var(--o); height:34px; }
+  .range { display:flex; justify-content:space-between; font-size:13px; color:var(--mut); }
+  .nav { display:flex; justify-content:space-between; gap:10px; margin-top:4px; }
+  button { background:var(--o); color:#fff; border:0; padding:15px 24px; font-size:18px; font-weight:800; border-radius:12px; cursor:pointer; font-family:inherit; }
+  button.ghost { background:#ece6df; color:var(--ink); }
+  button:disabled { background:#c7c7cc; }
+  .consent { margin:16px 0; font-size:15px; } .consent label { display:block; margin:8px 0; line-height:1.5; }
+  .consent input { width:20px; height:20px; vertical-align:-4px; margin-right:6px; accent-color:var(--o); }
+  .who { margin-top:16px; } .badge { display:inline-block; background:var(--ink); color:#fff; padding:6px 14px; border-radius:20px; font-weight:800; }
+  .two { display:flex; gap:10px; flex-wrap:wrap; } .two button { flex:1; font-size:16px; }
   .how { color:var(--mut); margin:0 0 12px; font-size:15px; }
+  .test { border-top:1px solid #eee; padding:14px 0; }
   .pick { display:inline-block; background:var(--ink); color:#fff; padding:14px 22px; border-radius:12px; font-size:17px; font-weight:700; cursor:pointer; }
   .pick input { display:none; }
-  .st { margin-left:10px; font-size:15px; color:var(--mut); }
-  .st.err { color:#d70015; }
+  .st { margin-left:10px; font-size:15px; color:var(--mut); } .st.err, .err { color:#d70015; }
   canvas.snap { display:block; max-width:100%; max-height:420px; margin-top:12px; border-radius:10px; }
   ul.vals { margin:10px 0 0; padding-left:18px; font-size:16px; }
   .g0 { color:#1a8f3a; } .g1 { color:#c77800; } .g2 { color:#d70015; }
-  #make { width:100%; background:var(--o); color:#fff; border:0; padding:18px; font-size:20px; font-weight:800; border-radius:14px; cursor:pointer; }
-  #make:disabled { background:#c7c7cc; }
-  #out img { width:100%; border-radius:12px; margin-top:16px; }
-  #out p { color:var(--mut); font-size:15px; }
-  #out a { color:var(--o); font-weight:700; }
-  #model { font-size:14px; color:var(--mut); margin-bottom:12px; }
+  .model { font-size:14px; color:var(--mut); margin-bottom:6px; }
+  #out img { width:100%; border-radius:12px; margin-top:16px; border:1px solid #eee; }
+  .hint { color:var(--mut); font-size:15px; } #out a { color:var(--o); font-weight:700; }
+  #toast { display:none; position:fixed; left:50%; bottom:30px; transform:translateX(-50%); background:#2A211C; color:#fff; padding:12px 20px; border-radius:24px; font-size:16px; z-index:9; }
 </style>
 </head>
 <body>
 <header><a href="/" style="color:#fff;text-decoration:none">떼필라</a><small>체형분석 · 강사용</small></header>
 <main>
-  <div id="model">AI 자세 인식 준비 중…</div>
-  <section class="card">
-    <h2>회원 정보</h2>
-    <div class="row">
-      <label>회원 이름<input type="text" id="name" placeholder="홍길동"></label>
-      <label>측정일<input type="date" id="date"></label>
-      <label>담당 강사<input type="text" id="coach" placeholder="강사 이름"></label>
-    </div>
-  </section>
-  <div id="tests"></div>
-  <button id="make" disabled>결과지 만들기</button>
-  <div id="out"></div>
+  <div id="mode"></div>
+  <div id="steps"></div>
+  <div id="stage"></div>
 </main>
-
-<script type="module">
-import { PoseLandmarker, FilesetResolver } from 'https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/vision_bundle.mjs';
-import { L, ITEMS, tilt, forwardHead, shoulderShift, kneeRatio, hipY, median, grade, recommendLevel } from './metrics.js';
-
-const TESTS = {
-  front: { title: '① 정면 서기', how: '정면에서 머리부터 발끝까지 나오게, 차렷 자세로 3초 촬영 (사진도 가능)' },
-  side:  { title: '② 측면 서기', how: '옆에서 전신이 나오게, 편하게 선 자세로 3초 촬영 (사진도 가능)' },
-  squat: { title: '③ 스쿼트',   how: '정면에서 전신이 나오게, 팔을 앞으로 뻗고 스쿼트 3회 촬영' },
-};
-const BONES = [[11,12],[11,13],[13,15],[12,14],[14,16],[11,23],[12,24],[23,24],[23,25],[25,27],[24,26],[26,28],[7,8]];
-const MARK = { front: [[L.lEar,L.rEar],[L.lSh,L.rSh],[L.lHip,L.rHip]], side: [[L.lEar,L.lSh],[L.rEar,L.rSh],[L.lSh,L.lHip],[L.rSh,L.rHip]], squat: [[L.lKnee,L.rKnee],[L.lAnk,L.rAnk],[L.lHip,L.rHip]] };
-const GRADE_TXT = ['정상', '주의', '교정 필요'], GRADE_COL = ['#1a8f3a', '#c77800', '#d70015'];
-const results = {};
-let pose;
-
-const $ = (id) => document.getElementById(id);
-$('date').value = new Date().toLocaleDateString('sv-SE');
-
-// 측정 카드 3개
-for (const [key, t] of Object.entries(TESTS)) {
-  const el = document.createElement('section');
-  el.className = 'card';
-  el.innerHTML = `<h2>${t.title}</h2><p class="how">${t.how}</p>
-    <label class="pick">촬영 / 파일 선택<input type="file" accept="video/*,image/*" disabled></label><span class="st"></span>
-    <div class="res"></div>`;
-  $('tests').append(el);
-  const input = el.querySelector('input'), st = el.querySelector('.st');
-  input.onchange = async () => {
-    const file = input.files[0]; if (!file) return;
-    st.className = 'st'; st.textContent = '분석 중…';
-    try {
-      results[key] = await analyze(key, file, (m) => (st.textContent = m));
-      st.textContent = '완료';
-      showCard(key, el.querySelector('.res'));
-    } catch (e) { st.className = 'st err'; st.textContent = e.message; }
-    $('make').disabled = !Object.keys(results).length;
-    input.value = '';
-  };
-}
-
-async function init() {
-  const fs = await FilesetResolver.forVisionTasks('https://cdn.jsdelivr.net/npm/@mediapipe/tasks-vision@1.3.0/wasm');
-  const opts = (delegate) => ({ baseOptions: { modelAssetPath: 'https://storage.googleapis.com/mediapipe-models/pose_landmarker/pose_landmarker_full/float16/1/pose_landmarker_full.task', delegate }, runningMode: 'IMAGE', numPoses: 1 });
-  try { pose = await PoseLandmarker.createFromOptions(fs, opts('GPU')); }
-  catch { pose = await PoseLandmarker.createFromOptions(fs, opts('CPU')); }
-  $('model').textContent = '✓ AI 준비 완료 · 영상은 이 기기 안에서만 분석되고 어디에도 올라가지 않아요';
-  document.querySelectorAll('.pick input').forEach((i) => (i.disabled = false));
-}
-init().catch((e) => ($('model').textContent = 'AI를 불러오지 못했어요: ' + e.message));
-
-function toCanvas(src, w, h) {
-  const k = Math.min(1, 720 / Math.max(w, h)), c = document.createElement('canvas');
-  c.width = Math.round(w * k); c.height = Math.round(h * k);
-  c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
-  return c;
-}
-
-// 영상이면 고르게 프레임을 뽑고, 사진이면 1장
-async function grabFrames(file, maxN) {
-  if (file.type.startsWith('image/')) { const b = await createImageBitmap(file); return [toCanvas(b, b.width, b.height)]; }
-  const v = document.createElement('video');
-  v.muted = true; v.playsInline = true; v.preload = 'auto'; v.src = URL.createObjectURL(file);
-  await new Promise((ok, no) => { v.onloadedmetadata = ok; v.onerror = () => no(new Error('영상을 열 수 없어요')); });
-  try { await v.play(); v.pause(); } catch {} // iOS는 한 번 재생해야 프레임을 그림
-  const n = Math.max(1, Math.min(maxN, Math.round(v.duration * 6))), out = [];
-  for (let i = 0; i < n; i++) {
-    v.currentTime = ((i + 0.5) * v.duration) / n;
-    await new Promise((r) => (v.onseeked = r));
-    out.push(toCanvas(v, v.videoWidth, v.videoHeight));
-  }
-  URL.revokeObjectURL(v.src);
-  return out;
-}
-
-async function analyze(test, file, say) {
-  const frames = await grabFrames(file, test === 'squat' ? 60 : 20);
-  const dets = [];
-  for (const [i, c] of frames.entries()) {
-    say(`분석 중… ${i + 1}/${frames.length}`);
-    const lm = pose.detect(c).landmarks[0];
-    if (lm) dets.push({ c, lm });
-    await new Promise((r) => setTimeout(r)); // 화면 갱신
-  }
-  if (!dets.length) throw new Error('사람을 찾지 못했어요. 전신이 나오게 다시 찍어주세요');
-  const items = {};
-  let pick = dets[dets.length >> 1];
-  const W = (d) => [d.c.width, d.c.height];
-  if (test === 'front') {
-    for (const [key, a, b] of [['head', L.lEar, L.rEar], ['sh', L.lSh, L.rSh], ['hip', L.lHip, L.rHip]]) {
-      const ts = dets.map((d) => tilt(d.lm, a, b, ...W(d)));
-      const left = ts.filter((t) => t.side === '왼쪽').length;
-      items[key] = { value: median(ts.map((t) => t.value)), side: left * 2 >= ts.length ? '왼쪽' : '오른쪽' };
-    }
-  } else if (test === 'side') {
-    items.fwd = { value: median(dets.map((d) => forwardHead(d.lm, ...W(d)).value)) };
-    items.shift = { value: median(dets.map((d) => shoulderShift(d.lm, ...W(d)).value)) };
-  } else {
-    const ys = dets.map((d) => hipY(d.lm));
-    if (Math.max(...ys) - Math.min(...ys) < 0.05) throw new Error('앉았다 일어나는 동작이 잡히지 않았어요. 스쿼트 영상으로 다시 찍어주세요');
-    pick = dets[ys.indexOf(Math.max(...ys))]; // 가장 깊이 앉은 순간
-    items.knee = kneeRatio(pick.lm, ...W(pick));
-    items.sqhip = tilt(pick.lm, L.lHip, L.rHip, ...W(pick));
-  }
-  for (const [k, it] of Object.entries(items)) it.g = grade(it.value, ...ITEMS[k].t, ITEMS[k].low);
-  return { items, snap: drawSnap(pick, test) };
-}
-
-function drawSnap({ c, lm }, test) {
-  const s = document.createElement('canvas'); s.width = c.width; s.height = c.height;
-  const g = s.getContext('2d'), P = (i) => [lm[i].x * s.width, lm[i].y * s.height];
-  g.drawImage(c, 0, 0);
-  const line = (pairs, col, w) => { g.strokeStyle = col; g.lineWidth = w; for (const [a, b] of pairs) { g.beginPath(); g.moveTo(...P(a)); g.lineTo(...P(b)); g.stroke(); } };
-  line(BONES, 'rgba(255,255,255,.85)', 3);
-  line(MARK[test], '#D2561C', 5);
-  g.fillStyle = '#D2561C';
-  for (const i of [7, 8, 11, 12, 23, 24, 25, 26, 27, 28]) { g.beginPath(); g.arc(...P(i), 5, 0, 7); g.fill(); }
-  return s;
-}
-
-function fmt(k, it) {
-  const v = k === 'knee' ? it.value.toFixed(2) : it.value.toFixed(1) + ITEMS[k].unit;
-  const note = it.side && it.g ? ` (${it.side} 낮음)` : k === 'knee' && it.g ? ' (무릎이 안쪽으로 모임)' : '';
-  return { v, note };
-}
-
-function showCard(key, box) {
-  const r = results[key];
-  box.innerHTML = '<ul class="vals">' + Object.entries(r.items).map(([k, it]) => {
-    const { v, note } = fmt(k, it);
-    return `<li>${ITEMS[k].name}: <b>${v}</b> <span class="g${it.g}">${GRADE_TXT[it.g]}${note}</span></li>`;
-  }).join('') + '</ul>';
-  r.snap.className = 'snap'; box.append(r.snap);
-}
-
-// 결과지 이미지 (카톡 전송용)
-$('make').onclick = () => {
-  const done = Object.keys(TESTS).filter((k) => results[k]);
-  const rows = done.flatMap((t) => Object.entries(results[t].items));
-  const W = 1080, P = 50, thumbW = (W - P * 2 - 20 * 2) / 3;
-  const thumbH = Math.max(...done.map((t) => results[t].snap.height * thumbW / results[t].snap.width));
-  const H = 190 + thumbH + 50 + 60 + rows.length * 64 + 420;
-  const c = document.createElement('canvas'); c.width = W; c.height = H;
-  const g = c.getContext('2d'), F = (w, s) => `${w} ${s}px -apple-system,"Apple SD Gothic Neo","Malgun Gothic",sans-serif`;
-  g.fillStyle = '#fff'; g.fillRect(0, 0, W, H);
-  g.fillStyle = '#D2561C'; g.fillRect(0, 0, W, 150);
-  g.fillStyle = '#fff'; g.font = F(800, 46); g.fillText('떼필라 체형분석 결과지', P, 80);
-  g.font = F(500, 24);
-  g.fillText(`${$('name').value || '회원'} 님 · ${$('date').value}${$('coach').value ? ' · 담당 ' + $('coach').value : ''}`, P, 124);
-
-  let y = 190;
-  done.forEach((t, i) => {
-    const s = results[t].snap, x = P + i * (thumbW + 20), h = s.height * thumbW / s.width;
-    g.drawImage(s, x, y, thumbW, h);
-    g.fillStyle = '#2A211C'; g.font = F(700, 22); g.fillText(TESTS[t].title, x, y + thumbH + 34);
-  });
-  y += thumbH + 90;
-
-  g.fillStyle = '#6e6e73'; g.font = F(600, 20);
-  g.fillText('항목', P, y); g.fillText('측정값', 520, y); g.fillText('판정', 720, y);
-  y += 20;
-  for (const [k, it] of rows) {
-    g.fillStyle = '#e5e5ea'; g.fillRect(P, y, W - P * 2, 1);
-    const { v, note } = fmt(k, it);
-    g.fillStyle = '#2A211C'; g.font = F(600, 26); g.fillText(ITEMS[k].name, P, y + 42);
-    g.font = F(500, 26); g.fillText(v, 520, y + 42);
-    g.fillStyle = GRADE_COL[it.g]; g.font = F(800, 26); g.fillText(GRADE_TXT[it.g], 720, y + 42);
-    if (note) { g.font = F(500, 19); g.fillText(note.trim(), 720 + g.measureText(GRADE_TXT[it.g]).width + 50, y + 41); }
-    y += 64;
-  }
-
-  // 추천
-  y += 30;
-  const bad = rows.filter(([, it]) => it.g).sort((a, b) => b[1].g - a[1].g);
-  const fixes = [...new Set(bad.map(([k]) => ITEMS[k].fix))].slice(0, 3);
-  g.fillStyle = '#F2D7C4'; g.fillRect(P, y, W - P * 2, 300);
-  g.fillStyle = '#D2561C'; g.fillRect(P, y, 8, 300);
-  g.fillStyle = '#2A211C'; g.font = F(800, 30);
-  g.fillText(`추천 클래스: ${recommendLevel(rows.map(([, it]) => it.g))}`, P + 36, y + 56);
-  g.font = F(700, 23); g.fillText('집중 동작', P + 36, y + 106);
-  g.font = F(500, 23);
-  (fixes.length ? fixes : ['현재 정렬 양호 · 근력과 지구력 중심으로 진행해요']).forEach((f, i) => g.fillText('· ' + f, P + 36, y + 146 + i * 38));
-  g.fillStyle = '#6e6e73'; g.font = F(500, 19);
-  g.fillText('4주 후 같은 동작으로 다시 측정해 변화를 비교해요.', P + 36, y + 272);
-  g.font = F(400, 16);
-  g.fillText('본 결과는 운동 참고용 자세 추정치이며 의료 진단이 아닙니다.', P, H - 30);
-
-  const url = c.toDataURL('image/jpeg', 0.92);
-  const file = `떼필라_체형분석_${$('name').value || '회원'}_${$('date').value}.jpg`;
-  $('out').innerHTML = `<img src="${url}" alt="체형분석 결과지">
-    <p>아이패드: 이미지를 길게 눌러 <b>사진에 저장</b> → 카톡으로 전송 · PC: <a href="${url}" download="${file}">이미지 저장</a></p>`;
-  $('out').scrollIntoView({ behavior: 'smooth' });
-};
-</script>
+<div id="toast"></div>
+<script type="module" src="app.js"></script>
 </body>
 </html>

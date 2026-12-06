@@ -63,3 +63,27 @@ export function recommendLevel(grades) {
   if (bad === 1 || warn >= 2) return '떼 코어';
   return '떼 파워';
 }
+
+// 체형 점수: 정상 0 · 주의 25 · 교정 필요 60 감점의 평균을 100에서 뺌
+const PENALTY = [0, 0.25, 0.6];
+export const score = (gs) => Math.round(100 - (100 * gs.reduce((s, g) => s + PENALTY[g], 0)) / gs.length);
+export const scoreLabel = (s) => (s >= 85 ? '안정적인 정렬' : s >= 70 ? '관리가 필요한 정렬' : '집중 교정이 필요한 정렬');
+
+// 4주 맞춤 프로그램: 집중 동작 2개를 2·3주차에 배치
+export function program(fixes) {
+  return [
+    ['1주차', '호흡과 골반 중립 익히기', '풋워크 V포지션 · 브릿지'],
+    ['2주차', '집중 교정 ①', fixes[0] ?? '코어 안정화 · 풋워크'],
+    ['3주차', '집중 교정 ②', fixes[1] ?? fixes[0] ?? '전신 연결 동작'],
+    ['4주차', '통합 · 재측정', '배운 동작 통합 후 같은 방법으로 재측정'],
+  ];
+}
+
+export function addDays(iso, n) {
+  const d = new Date(iso + 'T00:00:00');
+  d.setDate(d.getDate() + n);
+  return d.toLocaleDateString('sv-SE');
+}
+
+// 지난 측정 대비: 양수면 개선 (knee는 클수록 좋음)
+export const improvement = (k, prev, cur) => (ITEMS[k].low ? cur - prev : prev - cur);
