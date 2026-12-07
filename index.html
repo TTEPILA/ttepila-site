@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://ttepila.github.io/ttepila-site/assets/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Manrope:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261209">
+<link rel="stylesheet" href="assets/site.css?v=20261210">
 </head>
 <body>
 
@@ -204,9 +204,9 @@
 <label class="f">이름<input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></label>
 <label class="f">연락처<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
 <label class="f"><span>관심 있는 수업</span><select id="interest" name="interest"><option>15:1 리포머 그룹</option><option>1:1 개인 레슨</option><option>둘 다 궁금해요</option></select></label>
-<div class="f" id="slots"><span>운동하고 싶은 요일·시간 (복수 선택)</span><div class="chips"><b>평일</b><label><input type="checkbox" name="slots" value="평일 9~12시"><span>9~12시</span></label><label><input type="checkbox" name="slots" value="평일 12~15시"><span>12~15시</span></label><label><input type="checkbox" name="slots" value="평일 15~18시"><span>15~18시</span></label><label><input type="checkbox" name="slots" value="평일 18~20시"><span>18~20시</span></label><label><input type="checkbox" name="slots" value="평일 20~22시"><span>20~22시</span></label></div><div class="chips"><b>주말</b><label><input type="checkbox" name="slots" value="주말 9~12시"><span>9~12시</span></label><label><input type="checkbox" name="slots" value="주말 12~15시"><span>12~15시</span></label><label><input type="checkbox" name="slots" value="주말 15~18시"><span>15~18시</span></label><label><input type="checkbox" name="slots" value="주말 18~20시"><span>18~20시</span></label><label><input type="checkbox" name="slots" value="주말 20~22시"><span>20~22시</span></label></div></div>
+<div class="f" id="slots"><span>운동하고 싶은 요일·시간 (복수 선택)</span><div class="chips"><b>평일</b><label><input type="checkbox" name="slots" value="평일 오전"><span>오전</span></label><label><input type="checkbox" name="slots" value="평일 점심"><span>점심</span></label><label><input type="checkbox" name="slots" value="평일 오후"><span>오후</span></label><label><input type="checkbox" name="slots" value="평일 저녁"><span>저녁</span></label></div><div class="chips"><b>주말</b><label><input type="checkbox" name="slots" value="주말 오전"><span>오전</span></label><label><input type="checkbox" name="slots" value="주말 점심"><span>점심</span></label><label><input type="checkbox" name="slots" value="주말 오후"><span>오후</span></label><label><input type="checkbox" name="slots" value="주말 저녁"><span>저녁</span></label></div></div>
 <label class="f"><span>안내 연락 방법</span><select id="way" name="way"><option>카톡</option><option>전화</option></select></label>
-<label class="f"><span>연락받기 편한 시간 (선택)</span><select id="ctime" name="ctime"><option>아무 때나</option><option>평일 낮</option><option>평일 저녁</option><option>주말</option></select></label>
+<div class="f"><span>연락받기 편한 시간 (선택)</span><div class="range"><select id="c1" aria-label="시작 시간"><option value="">상관없음</option><option value="9">9시</option><option value="10">10시</option><option value="11">11시</option><option value="12">12시</option><option value="13">13시</option><option value="14">14시</option><option value="15">15시</option><option value="16">16시</option><option value="17">17시</option><option value="18">18시</option><option value="19">19시</option><option value="20">20시</option><option value="21">21시</option></select><i>~</i><select id="c2" aria-label="끝 시간" disabled><option value="">끝 시간</option></select></div><input type="hidden" id="ctime" name="ctime" value="상관없음"></div>
 <label class="agree"><input id="ok" name="agree" type="checkbox" value="동의" required><span>안내를 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
 <details>
 <summary>개인정보 수집·이용 안내</summary>
@@ -242,6 +242,17 @@ io.observe(hero);
 const v = document.getElementById('heroVideo');
 if (matchMedia('(prefers-reduced-motion: reduce)').matches) { v.removeAttribute('autoplay'); v.pause(); }
 
+/* contact time: pick start, then end (hours hidden in dropdowns) */
+const c1 = document.getElementById('c1'), c2 = document.getElementById('c2'), ct = document.getElementById('ctime');
+const syncCt = () => { ct.value = c1.value && c2.value ? c1.value + '시~' + c2.value + '시' : '상관없음'; };
+c1.addEventListener('change', () => {
+  const a = +c1.value;
+  c2.disabled = !a;
+  c2.innerHTML = a ? Array.from({ length: 22 - a }, (_, i) => '<option value="' + (a + 1 + i) + '">' + (a + 1 + i) + '시</option>').join('') : '<option value="">끝 시간</option>';
+  syncCt();
+});
+c2.addEventListener('change', syncCt);
+
 /* crew form */
 const f = document.getElementById('f');
 const msg = document.getElementById('msg');
@@ -261,6 +272,7 @@ f.addEventListener('submit', async e => {
     if (!url) { say('접수 준비 중이에요. 곧 열려요.', false); return; }
     await fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) });
     f.reset();
+    c2.disabled = true; c2.innerHTML = '<option value="">끝 시간</option>'; ct.value = '상관없음';
     say(`${name}님, 1기 크루 사전 등록이 접수됐어요. 1기 크루 혜택은 카톡으로 가장 먼저 알려 드릴게요.`, true);
   } catch (err) {
     say('지금은 접수가 되지 않았어요. 잠시 후 다시 시도해 주세요.', false);

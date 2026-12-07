@@ -247,3 +247,4 @@ footer p{line-height:1.9}
 .chips input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
 .chips input:focus-visible+span{outline:2px solid var(--or);outline-offset:3px}
 .chips b{flex:0 0 100%;font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px}
+.range{display:flex;align-items:center;gap:10px}.range select{flex:1}.range i{font-style:normal;color:var(--ink2)}
