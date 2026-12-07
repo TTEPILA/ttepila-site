@@ -246,3 +246,4 @@ footer p{line-height:1.9}
 .chips span{display:inline-block;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;font-weight:500;color:var(--ink2)}
 .chips input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
 .chips input:focus-visible+span{outline:2px solid var(--or);outline-offset:3px}
+.chips b{flex:0 0 100%;font-size:13px;font-weight:600;color:var(--ink2);margin-top:4px}
