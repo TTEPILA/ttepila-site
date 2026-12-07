@@ -11,7 +11,7 @@
 <meta property="og:image" content="https://ttepila.github.io/ttepila-site/assets/poster.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Manrope:wght@500;700&display=swap">
-<link rel="stylesheet" href="assets/site.css?v=20261207">
+<link rel="stylesheet" href="assets/site.css?v=20261208">
 </head>
 <body>
 
@@ -204,11 +204,13 @@
 <label class="f">이름<input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></label>
 <label class="f">연락처<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
 <label class="f"><span>관심 있는 수업</span><select id="interest" name="interest"><option>15:1 리포머 그룹</option><option>1:1 개인 레슨</option><option>둘 다 궁금해요</option></select></label>
-<label class="f"><span>희망 시간대</span><select id="time" name="time"><option>오전</option><option>점심</option><option>오후</option><option>저녁</option></select></label>
+<div class="f"><span>운동하고 싶은 시간대 (복수 선택)</span><div class="chips" id="slots"><label><input type="checkbox" name="slots" value="평일 오전"><span>평일 오전</span></label><label><input type="checkbox" name="slots" value="평일 점심"><span>평일 점심</span></label><label><input type="checkbox" name="slots" value="평일 오후"><span>평일 오후</span></label><label><input type="checkbox" name="slots" value="평일 저녁"><span>평일 저녁</span></label><label><input type="checkbox" name="slots" value="주말 오전"><span>주말 오전</span></label><label><input type="checkbox" name="slots" value="주말 오후"><span>주말 오후</span></label></div></div>
+<label class="f"><span>안내 연락 방법</span><select id="way" name="way"><option>카톡</option><option>전화</option></select></label>
+<label class="f"><span>연락받기 편한 시간 (선택)</span><select id="ctime" name="ctime"><option>아무 때나</option><option>평일 낮</option><option>평일 저녁</option><option>주말</option></select></label>
 <label class="agree"><input id="ok" name="agree" type="checkbox" value="동의" required><span>안내를 위한 개인정보 수집·이용에 동의합니다. (필수)</span></label>
 <details>
 <summary>개인정보 수집·이용 안내</summary>
-<p>수집 항목: 이름, 연락처, 선택한 수업·시간대<br>이용 목적: 오픈 안내, 1기 크루 혜택 안내<br>보유 기간: 목적 달성 후 6개월 또는 동의 철회 시까지 보관 후 파기<br>동의를 거부할 수 있으며, 거부하면 신청이 접수되지 않아요.</p>
+<p>수집 항목: 이름, 연락처, 선택한 수업·운동 희망 시간대·연락 방법과 시간<br>이용 목적: 오픈 안내, 1기 크루 혜택 안내<br>보유 기간: 목적 달성 후 6개월 또는 동의 철회 시까지 보관 후 파기<br>동의를 거부할 수 있으며, 거부하면 신청이 접수되지 않아요.</p>
 </details>
 <button class="btn btn-or send" id="send" type="submit">크루 번호 받기</button>
 <div id="msg" role="status" aria-live="polite"></div>
@@ -250,6 +252,7 @@ f.addEventListener('submit', async e => {
   const phone = document.getElementById('phone').value.replace(/[^0-9]/g, '');
   if (!name) return say('이름을 적어 주세요.', false);
   if (!/^01[0-9]{8,9}$/.test(phone)) return say('휴대폰 번호를 확인해 주세요. 예: 010-1234-5678', false);
+  if (!f.querySelector('#slots input:checked')) return say('운동하고 싶은 시간대를 하나 이상 골라 주세요.', false);
   if (!document.getElementById('ok').checked) return say('개인정보 수집·이용에 동의해야 신청할 수 있어요.', false);
   const btn = document.getElementById('send');
   btn.disabled = true;

@@ -239,3 +239,10 @@ footer p{line-height:1.9}
 .program .ph{display:none}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.btn:hover{transform:none}}
+
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips label{cursor:pointer}
+.chips input{position:absolute;opacity:0;width:1px;height:1px}
+.chips span{display:inline-block;padding:11px 16px;border:1px solid var(--line);border-radius:999px;background:var(--bg);font-size:15px;font-weight:500;color:var(--ink2)}
+.chips input:checked+span{background:var(--or);border-color:var(--or);color:#fff}
+.chips input:focus-visible+span{outline:2px solid var(--or);outline-offset:3px}

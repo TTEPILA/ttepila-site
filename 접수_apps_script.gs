@@ -3,12 +3,12 @@ const BRANCHES = {
   '대구': '1L7t13ndSo2se9Z9QB9gZCYY2_Inh1CcMZINgsbkBKec', // 1호점 지점 시트
 };
 const KINDS = {
-  crew:  { tab: '크루문의', cols: [['name','이름'],['phone','연락처'],['interest','관심 수업'],['time','희망 시간대'],['type','구분']] },
+  crew:  { tab: '크루문의', cols: [['name','이름'],['phone','연락처'],['interest','관심 수업'],['slots','운동 희망 시간대'],['way','연락 방법'],['ctime','연락 편한 시간'],['type','구분']] },
   apply: { tab: '강사지원', cols: [['name','이름'],['phone','연락처'],['role','지원 분야'],['career','경력'],['message','자기소개']] },
 };
 
 function doPost(e) {
-  const p = e.parameter;
+  const p = Object.fromEntries(Object.entries(e.parameters).map(([k, v]) => [k, v.join(', ')])); // 체크박스 복수 선택은 쉼표로 합침
   const kind = KINDS[p.kind], id = BRANCHES[p.branch];
   if (p['bot-field'] || !kind || !id) return out('ignored'); // 스팸·잘못된 요청은 조용히 무시
   const lock = LockService.getScriptLock();
