@@ -1,8 +1,6 @@
-# 떼필라 공식 홈페이지
+# 떼필라 본사 홈페이지
 
-- `index.html` : 홈페이지 전체 (한 파일)
-- `hero.mp4` : 첫 화면 수업 영상 (넣으면 자동 재생, 없으면 그림)
-- `assets/` : 영상에서 뽑은 섹션 사진
-
-Netlify에 이 저장소를 연결하면 main 브랜치에 올라가는 순간 사이트가 자동으로 바뀝니다.
-신청 폼은 Netlify Forms(이름: crew)로 접수됩니다.
+- `index.html` 본사 메인 · `careers.html` 강사 채용 · `hero.mp4` 첫 화면 영상 · `assets/` 사진
+- 폼(크루 문의·강사 지원)은 `접수_apps_script.gs`(구글 Apps Script)로 해당 지점 구글시트에 쌓임
+- 배포 URL은 `assets/config.js` 한 곳에만 넣음. 새 지점은 `.gs`의 BRANCHES와 index.html 지점 선택에 한 줄씩 추가
+- 호스팅: GitHub Pages (main 브랜치)

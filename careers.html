@@ -148,8 +148,9 @@ textarea:focus{border-color:var(--or);outline:none;background:#fff}
 <p class="lead" style="margin-top:20px">지원서를 보내 주시면 확인 후 연락드려요. 경력이 없어도 교육생으로 시작할 수 있어요.</p>
 <p class="sample" style="margin-top:24px">모집: 대구 1호점 강사 · 교육생</p>
 </div>
-<form id="f" name="apply" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="apply">
+<form id="f" name="apply" method="POST" novalidate>
+<input type="hidden" name="kind" value="apply">
+<input type="hidden" name="branch" value="대구">
 <p class="hp"><label>비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
 <label class="f">이름<input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></label>
 <label class="f">연락처<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>

@@ -196,9 +196,10 @@
 <p class="sample">크루 카드 예시</p>
 </div>
 
-<form id="f" name="crew" method="POST" data-netlify="true" netlify-honeypot="bot-field" novalidate>
-<input type="hidden" name="form-name" value="crew">
+<form id="f" name="crew" method="POST" novalidate>
+<input type="hidden" name="kind" value="crew">
 <p class="hp"><label>비워 두세요 <input name="bot-field" tabindex="-1" autocomplete="off"></label></p>
+<label class="f"><span>지점</span><select id="branch" name="branch"><option value="대구">대구 1호점 (범어동 · 오픈 예정)</option></select></label>
 <input type="hidden" name="type" value="1기 크루 사전 등록">
 <label class="f">이름<input id="name" name="name" type="text" autocomplete="name" placeholder="홍길동" required></label>
 <label class="f">연락처<input id="phone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" placeholder="010-0000-0000" required></label>
@@ -226,6 +227,7 @@
 </div>
 </footer>
 
+<script src="assets/config.js"></script>
 <script>
 {
 /* header turns solid after the film */
@@ -252,9 +254,9 @@ f.addEventListener('submit', async e => {
   const btn = document.getElementById('send');
   btn.disabled = true;
   try {
-    const body = new URLSearchParams(new FormData(f)).toString();
-    const r = await fetch('/', { method: 'POST', headers: { 'Content-Type': 'application/x-www-form-urlencoded' }, body });
-    if (!r.ok) throw new Error(r.status);
+    const url = window.TTEPILA_FORM_URL;
+    if (!url) { say('접수 준비 중이에요. 곧 열려요.', false); return; }
+    await fetch(url, { method: 'POST', mode: 'no-cors', body: new URLSearchParams(new FormData(f)) });
     f.reset();
     say(`${name}님, 1기 크루 사전 등록이 접수됐어요. 1기 크루 혜택은 카톡으로 가장 먼저 알려 드릴게요.`, true);
   } catch (err) {
